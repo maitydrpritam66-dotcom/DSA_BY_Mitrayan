@@ -1,0 +1,29 @@
+class Solution {
+  public:
+    int majorityElement(vector<int>& arr) {
+        // code here
+        int n = arr.size() ;  // better 
+        if(n==0){
+            return -1 ; 
+        }
+        sort(arr.begin() , arr.end()) ; 
+        int freq = 1 , ans = arr[0] ; 
+        for(int i = 1 ; i<n ; i++){
+            if(arr[i-1]==arr[i]){
+                freq++ ; 
+            }
+            else{
+                freq =  1 ;
+                ans=arr[i] ; 
+            }
+            if(freq > n/2){
+                return ans ; 
+            }
+        }
+        if(freq > n/2){
+            return ans;
+            
+        }
+        return -1; 
+    }
+};
