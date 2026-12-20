@@ -1,0 +1,28 @@
+class Solution {
+  public:
+    int minimumDeletions(vector<int>& nums) {
+        int n = nums.size();
+        int maxVal = nums[0], minVal = nums[0];
+        int maxI = 0, minI = 0;
+
+        // Step 1: Find indices of the minimum and maximum elements
+        for (int i = 1; i < n; i++) {
+            if (nums[i] > maxVal) {
+                maxVal = nums[i];
+                maxI = i;
+            }
+            if (nums[i] < minVal) {
+                minVal = nums[i];
+                minI = i;
+            }
+        }
+
+        // Step 2: Calculate deletions for all 3 cases
+        int left = max(minI, maxI) + 1;
+        int right = n - min(minI, maxI);
+        int both = (min(minI, maxI) + 1) + (n - max(minI, maxI));
+
+        // Step 3: Return the minimum of the 3 cases
+        return min(left, min(right, both));
+    }
+};
