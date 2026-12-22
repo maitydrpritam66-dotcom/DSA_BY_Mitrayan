@@ -1,0 +1,21 @@
+class Solution {
+  public:
+    int maxWater(vector<int> &arr) {
+        // code here
+        int n = arr.size();
+        int maxwater = 0, lmax = 0, rmax = 0;
+        int l = 0, r = n - 1;
+        while (l < r) {
+            lmax = max(lmax, arr[l]);
+            rmax = max(rmax, arr[r]);
+            if (arr[l] < arr[r]) {
+                maxwater += lmax - arr[l];
+                l++;
+            } else {
+                maxwater += rmax - arr[r];
+                r--;
+            }
+        }
+        return maxwater;
+    }
+};
