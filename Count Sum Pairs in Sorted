@@ -1,0 +1,36 @@
+class Solution {
+  public:
+    int countPairs(vector<int> &arr, int target) {
+        // Code Here
+        int n = arr.size();
+        int low = 0 , high = n-1 , count = 0 ;
+        while(low<high){
+            int sum = arr[low]+arr[high] ;
+            if(sum<target){
+                low++ ;
+            }
+            else if(sum>target){
+                high--;
+            }
+            else{
+                int cnt1 = 0 , cnt2 = 0 ;
+                int elm1 = arr[low] , elm2 = arr[high] ;
+                while( low<=high && elm1==arr[low]){
+                    cnt1++ ;
+                    low++ ;
+                }
+                while( low<=high && elm2==arr[high]){
+                    cnt2++ ;
+                    high-- ;
+                }
+                if(elm1 == elm2){
+                    count+= cnt1*(cnt1-1)/2 ;
+                }
+                else{
+                    count+= cnt1*cnt2 ;
+                }
+            }
+        }
+        return count ;
+    }
+};
