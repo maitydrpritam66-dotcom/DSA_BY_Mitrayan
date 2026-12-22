@@ -1,0 +1,36 @@
+class Solution {
+  public:
+    int kthMissing(vector<int> &arr, int k) {
+        // code here
+        
+         /// BRUIT FORCE 
+        int n = arr.size() ; 
+        int a =k ; 
+        for(int i = 0 ; i <n ; i++ ){
+            if(arr[i]<= a ){
+                a++ ; 
+            }
+            else{
+                break ; 
+            }
+        }
+        return a ; 
+        
+        
+        // OPTIMAL APPROTCH USING BINARY SEARCH
+        int n = arr.size() ; 
+        int low = 0 ,high = n-1 ; 
+        while(low<= high){
+            int mid = low+(high-low)/2 ; 
+            int missing = arr[mid]- mid-1 ;
+            if(missing<k){
+                low = mid+1 ; 
+            }
+            else{
+                high =mid-1 ; 
+            }
+        }
+        return low + k ; 
+        
+    }
+};
