@@ -1,0 +1,31 @@
+class Solution {
+  public:
+    
+    int IterativeBinarySearch(vector<int>& arr, int key){
+
+        
+        /// ITERATIVE BINARY SEARCH 
+        int n = arr.size() ; 
+        int low = 0 , high = n-1 , ans = -1 ; 
+        while(low<=high){
+            int mid = low+(high-low)/2 ; 
+            if(arr[mid]==key){
+                return mid ; 
+            }
+            else if(arr[mid]<key){
+                low=mid+1 ; 
+            }
+            else{
+                high = mid -1 ; 
+            }
+        }
+        return ans ; 
+    }
+  
+  
+  
+    int search(vector<int>& arr, int key){
+        // Code Here
+        return IterativeBinarySearch(arr, key ) ; 
+    }
+};
