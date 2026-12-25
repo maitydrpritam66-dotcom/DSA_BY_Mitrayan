@@ -1,0 +1,19 @@
+class Solution {
+  public:
+    int minRemoval(vector<vector<int>> &arr) {
+        // code here
+        int n =arr.size() ; 
+        sort(arr.begin(),arr.end()) ; 
+        int first = arr[0][1] ,count = 0  ; 
+        for(int i = 1 ; i< n ; i++){
+            if(first>arr[i][0]){
+                first = min(first,arr[i][1]) ; 
+                count++ ; 
+            }
+            else{
+                first = arr[i][1] ; 
+            }
+        }
+        return count ;
+    }
+};
