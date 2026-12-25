@@ -1,0 +1,24 @@
+class Solution {
+  public:
+    vector<vector<int>> insertInterval(vector<vector<int>> &interval,
+                                       vector<int> &newinterval) {
+        // code here
+        int n = interval.size()  , i = 0 ; 
+        vector<vector<int>>ans ;
+        while( i< n  && interval[i][1] < newinterval[0] ){
+            ans.push_back(interval[i]) ; 
+            i++ ; 
+        }
+        while( i< n  && interval[i][0] <= newinterval[1] ){
+            newinterval[0] = min(newinterval[0] , interval[i][0]) ; 
+            newinterval[1] = max(newinterval[1] , interval[i][1]) ; 
+            i++ ; 
+        }
+        ans.push_back(newinterval) ; 
+        while(i<n){
+            ans.push_back(interval[i]) ; 
+            i++; 
+        }
+        return ans ; 
+    } 
+};
