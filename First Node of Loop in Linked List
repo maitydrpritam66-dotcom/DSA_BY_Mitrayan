@@ -1,0 +1,63 @@
+/*
+class Node {
+public:
+    int data;
+    Node *next;
+
+    Node(int x) {
+        data = x;
+        next = NULL;
+    }
+};
+*/
+
+class Solution {
+  public:
+    int cycleStart(Node* head) {
+        // code here
+        // Node* slow = head;
+        // Node* fast = head;
+        // int b = 0 ; 
+        // while(fast!= NULL && fast->next!=NULL){
+        //     fast=fast->next->next;
+        //     slow=slow->next ;
+        //     if(fast == slow){
+        //         b++;
+        //         break ; 
+        //     }
+        // }
+        //     if(b==0){
+        //         return -1;
+        //     }
+        //     slow = head ; 
+        //     while(fast!=slow){
+        //     fast=fast->next;
+        //     slow=slow->next ;
+        //     }
+        //     return fast->data ; 
+        
+        
+        Node* fast = head;
+        Node* slow = head;
+        int b= 0 ; 
+        while(fast!= NULL && fast->next !=NULL ){
+            fast = fast->next->next  ; 
+            slow = slow->next ; 
+            if(fast ==slow){
+                b++ ; 
+                break ; 
+            }
+        }
+        
+        if(b==0){
+            return -1 ; 
+        }
+        
+        fast = head ; 
+        while(fast!=slow){
+            fast=fast->next ;
+            slow= slow->next ;
+        }
+        return slow->data ; 
+    }
+};
