@@ -1,0 +1,58 @@
+/*
+class Node {
+  public:
+    int data;
+    Node* next;
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+};
+*/
+
+class Solution {
+  public:
+    Node* reversee(Node* head){
+        Node* prev = NULL ; 
+        Node* next = NULL ; 
+        Node* curr = head ; 
+        while(curr!= NULL){
+            next = curr->next ;
+            curr->next=prev ; 
+            prev = curr ; 
+            curr = next ; 
+        }
+        return prev ;
+    }
+    
+    Node* addTwoLists(Node* head1, Node* head2) {
+        // code here
+        head1 = reversee(head1) ;
+        head2 = reversee(head2) ;
+        int carry = 0 ; 
+        Node* ans = new Node(0) ;
+        Node* first = ans ;
+        while(head1!=NULL || head2!=NULL || carry!=0){
+            int sum = carry ;
+            if(head1!=NULL){
+                sum+= head1->data ; 
+                head1=head1->next ; 
+            }
+            if(head2!=NULL){
+                sum+= head2->data ; 
+                head2=head2->next ; 
+            }
+            ans->data=sum%10 ;
+            carry= sum/10 ; 
+            if(head1!=NULL || head2!=NULL || carry!=0){
+                ans->next = new Node(0) ;
+                ans = ans->next;
+            }
+        }
+        first = reversee(first) ; 
+        while(first->data== 0 && first->next!=NULL && first!=NULL ){
+            first = first->next ; 
+        }
+        return first ; 
+    }
+};
