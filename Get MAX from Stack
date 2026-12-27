@@ -1,0 +1,51 @@
+#include <stack>
+using namespace std;
+
+class SpecialStack {
+    stack<int> st; 
+    int maxi;
+
+  public:
+    SpecialStack() {
+        // Define Stack
+    }
+
+    void push(int x) {
+        if (st.empty()) {
+            st.push(x);
+            maxi = x;
+        } else if (x > maxi) {          // Changed < to >
+            st.push(2 * x - maxi);
+            maxi = x;
+        } else {
+            st.push(x);
+        }
+    }
+
+    void pop() {
+        if (st.empty()) return;
+
+        int top = st.top();
+        st.pop();
+
+        if (top > maxi) {               // Changed < to >
+            maxi = 2 * maxi - top;
+        }
+    }
+
+    int peek() {
+        if (st.empty()) return -1;
+
+        int top = st.top();
+        return (top > maxi) ? maxi : top; // Changed < to >
+    }
+
+    bool isEmpty() {
+        return st.empty();
+    }
+
+    int getMax() {                      // Renamed from getMin
+        if (st.empty()) return -1;
+        return maxi;
+    }
+};
