@@ -1,0 +1,25 @@
+class Solution {
+  public:
+  void solve(string &s , string &permu ,  int n , int i   , unordered_set<string>&st ){
+      if(permu.size()== n ){
+          st.insert(permu) ; 
+          return ; 
+      }
+      for(int j = i ; j < n ; j++){
+          swap(s[i],s[j]) ;
+          permu.push_back(s[i]) ; 
+          solve(s , permu , n , i+1 , st ) ;
+          permu.pop_back() ; 
+          swap(s[i],s[j]) ; 
+      }
+  }
+    vector<string> findPermutation(string &s) {
+        // code here
+        int n = s.size() ; 
+        string permu ; 
+        unordered_set<string>st ; 
+        solve(s,permu, n , 0 , st) ;
+        vector<string>result(st.begin(), st.end()) ; 
+        return result  ; 
+    }
+};
