@@ -1,0 +1,34 @@
+class Solution {
+  public:
+  void solve( vector<bool>&col ,vector<bool>&ldiag , vector<bool>&rdiag ,vector<int>&sol ,
+        vector<vector<int>>&ans , int colo ,int n  ){
+    
+    for(int i = 0 ; i < n ; i++ ){
+    if(colo == n ){
+          ans.push_back(sol) ;
+          return ; 
+      }
+      if( col[i]== false && ldiag[colo-i + n-1]== false && rdiag[i+colo]==false){
+          sol.push_back(i+1);
+          col[i]=true ; 
+          ldiag[colo-i + n-1]= true ; 
+          rdiag[i+colo]=true  ;
+          solve(col , ldiag , rdiag , sol , ans , colo+1, n ) ;
+          sol.pop_back();
+          col[i]=false ; 
+          ldiag[colo-i + n-1]= false ; 
+          rdiag[i+colo]=false ;
+      }
+      }
+  }
+    vector<vector<int>> nQueen(int n) {
+        // code here
+        vector<bool>col(n,false) ; 
+        vector<bool>ldiag(2*n - 1,false) ;
+        vector<bool>rdiag(2*n - 1,false) ;
+        vector<int>sol ; 
+        vector<vector<int>>ans ; 
+        solve(col , ldiag , rdiag , sol , ans , 0, n) ; 
+        return ans ; 
+    } 
+};
