@@ -1,0 +1,28 @@
+class Solution {
+public:
+    void solve(vector<vector<int>> &allans , int i , vector<int>&ans , vector<int>&arr ){
+        if(i==arr.size()){
+            allans.push_back({ans}) ; 
+            return ; 
+        }
+        
+        //inclusion 
+        ans.push_back(arr[i]) ; 
+        solve(allans , i+1 , ans , arr ) ; 
+        ans.pop_back() ; 
+        int idx = i+1 ; 
+        while(idx<arr.size() && arr[i]==arr[idx] ){
+            idx++ ; 
+        }
+        //exclusion
+        solve( allans , idx , ans , arr) ;  
+
+    }
+    vector<vector<int>> subsetsWithDup(vector<int>& arr) {
+        sort(arr.begin(),arr.end()) ;
+        vector<int>ans ;
+        vector<vector<int>> allans ; 
+        solve(allans , 0, ans , arr) ; 
+        return allans ; 
+    }
+};
