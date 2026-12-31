@@ -1,0 +1,31 @@
+class Solution {
+public:
+        void solve(vector<int>& arr, int tar ,vector<int>&combi ,vector<vector<int>>&ans, int idx , set<vector<int>>&s  ){
+        if(tar== 0){
+            if(s.find(combi)==s.end()){
+                s.insert(combi) ;   
+                ans.push_back(combi) ;
+            }
+            return ; 
+        }
+        if(idx == arr.size() || tar<0){
+            return ; 
+        }
+       combi.push_back(arr[idx]) ;
+       //single
+       solve(arr, tar-arr[idx], combi,ans, idx+1 , s  ) ;
+       //multiple 
+       solve(arr, tar-arr[idx],combi , ans, idx , s) ;
+       combi.pop_back() ;
+       //exclution
+       solve(arr, tar,combi , ans, idx+1 ,s ) ;   
+    } 
+    vector<vector<int>> combinationSum(vector<int>& arr, int target) {
+        int n = arr.size() ; 
+        set<vector<int>>s ; 
+        vector<int>combi ;
+        vector<vector<int>>ans ;
+        solve(arr, target,combi , ans, 0 ,s) ; 
+        return ans ;   
+    }
+};
