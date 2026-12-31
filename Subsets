@@ -1,0 +1,20 @@
+class Solution {
+public:
+    void solve(vector<int>& arr , vector<int>& ans , vector<vector<int>>&allans ,int i ){
+        if(i== arr.size()){
+            allans.push_back({ans}) ;
+            return ; 
+        }
+        ans.push_back(arr[i]) ; 
+        solve(arr,ans,allans,i+1); 
+        ans.pop_back() ;
+        solve(arr,ans,allans,i+1);
+
+    }
+    vector<vector<int>> subsets(vector<int>& arr) {
+        vector<int>ans ; 
+        vector<vector<int>>allans ; 
+        solve(arr,ans,allans , 0) ; 
+        return allans ; 
+    }
+};
